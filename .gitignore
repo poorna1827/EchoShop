@@ -1,0 +1,102 @@
+########################################
+# ========== OS / SYSTEM FILES ==========
+########################################
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+########################################
+# ========== ENV / SECRETS ==============
+########################################
+.env
+.env.*
+*.secrets.json
+secrets.json
+appsettings.*.json
+!appsettings.json
+
+########################################
+# ========== DOTNET / ASP.NET ===========
+########################################
+# Build results
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# User-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS / Rider
+.vs/
+.idea/
+*.swp
+*.sln.iml
+
+# Dotnet tooling
+.project
+.settings/
+*.log
+
+# NuGet
+**/packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+########################################
+# ========== NODE / REACT / TS ==========
+########################################
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/build/
+**/.next/
+**/.vite/
+**/.cache/
+**/.turbo/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+########################################
+# ========== TYPESCRIPT =================
+########################################
+*.tsbuildinfo
+
+########################################
+# ========== TEST COVERAGE ==============
+########################################
+coverage/
+**/TestResults/
+
+########################################
+# ========== DOCKER =====================
+########################################
+**/*.docker.env
+
+########################################
+# ========== TEMP / MISC ================
+########################################
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.cache
+
+########################################
+# ========== AZURE / DEPLOY =============
+########################################
+.azure/
+.publishsettings

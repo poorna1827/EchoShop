@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32922.545
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProductMicroservice", "src\ProductMicroservice.csproj", "{07625651-C712-44B8-B221-9D8BC1CD6CAA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{07625651-C712-44B8-B221-9D8BC1CD6CAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07625651-C712-44B8-B221-9D8BC1CD6CAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07625651-C712-44B8-B221-9D8BC1CD6CAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07625651-C712-44B8-B221-9D8BC1CD6CAA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {499C24C4-9E03-499F-8348-010A1BF6D6B7}
+	EndGlobalSection
+EndGlobal
