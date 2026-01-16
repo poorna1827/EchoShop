@@ -8,13 +8,13 @@ import LoadingComponent from "../../app/layout/LoadingComponent";
 import { Product } from "../../app/models/product";
 import { currencyFormat } from "../../app/util/util";
 
-export default function ProductDetails(){
+export default function ProductDetails() {
     const { id } = useParams<{ id: string }>();
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-            id && agent.Catalog.details(id)
+        id && agent.Catalog.details(id)
             .then(response => setProduct(response))
             .catch(error => console.log(error))
             .finally(() => setLoading(false))
@@ -26,10 +26,10 @@ export default function ProductDetails(){
 
     return (
         <Grid container spacing={6}>
-            <Grid item xs={6}>
+            <Grid item xs={12} md={6}>
                 <img src={product.image} alt={product.name} style={{ width: '100%' }} />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={12} md={6}>
                 <Typography variant='h3'>{product.name}</Typography>
                 <Divider sx={{ mb: 2 }} />
                 <Typography variant='h4' color='#003d60'>{currencyFormat((product.price))}</Typography>
@@ -52,7 +52,7 @@ export default function ProductDetails(){
                                 <TableCell>Brand</TableCell>
                                 <TableCell>{product.brand}</TableCell>
                             </TableRow>
-                            
+
                         </TableBody>
                     </Table>
                 </TableContainer>

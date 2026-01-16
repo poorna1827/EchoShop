@@ -1,4 +1,4 @@
-import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Button, FormControl, Select, MenuItem} from "@mui/material";
+import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Button, FormControl, Select, MenuItem } from "@mui/material";
 import { useState, useEffect } from "react";
 import agent from "../../app/api/agent";
 import LoadingComponent from "../../app/layout/LoadingComponent";
@@ -24,7 +24,7 @@ export default function OrdersManagement() {
     if (loading) return <LoadingComponent message="Loading orders..." />;
 
     const handleStatusChange = (orderId: string, newStatus: string) => {
-        agent.Orders.updateOrder(orderId, { status : newStatus })
+        agent.Orders.updateOrder(orderId, { status: newStatus })
             .then(() => {
                 // Update the local state to reflect the new status
                 setOrders((prevOrders) => {
@@ -42,7 +42,7 @@ export default function OrdersManagement() {
     };
 
     return (
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} sx={{ overflowX: 'auto' }}>
             <Table sx={{ minWidth: 650 }} aria-label="orders table">
                 <TableHead>
                     <TableRow>

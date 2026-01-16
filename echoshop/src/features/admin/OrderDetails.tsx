@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Button } from "@mui/material";
 import LoadingComponent from "../../app/layout/LoadingComponent";
 import agent from "../../app/api/agent";
-import { Product } from "../../app/models/order"; 
+import { Product } from "../../app/models/order";
 
 export default function OrderDetails() {
     const { orderId } = useParams<{ orderId: string }>();
@@ -20,11 +20,11 @@ export default function OrderDetails() {
     if (loading) return <LoadingComponent message="Loading products..." />;
 
     return (
-        <TableContainer component={Paper}>
+        <TableContainer component={Paper} sx={{ overflowX: 'auto' }}>
             <Table>
                 <TableHead>
                     <TableRow>
-                    <TableCell align="center">Id</TableCell>
+                        <TableCell align="center">Id</TableCell>
                         <TableCell align="center">Product Name</TableCell>
                         <TableCell align="center">Quantity</TableCell>
                         <TableCell align="center">Price</TableCell>

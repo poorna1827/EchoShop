@@ -13,38 +13,38 @@ import LoadingButton from "@mui/lab/LoadingButton";
 
 export default function Inventory() {
 
-    const {products,metaData} = useProducts();
+    const { products, metaData } = useProducts();
     const dispatch = useAppDispatch();
     const [editMode, setEditMode] = useState(false);
-    const [selectedProduct, setSelectedProduct]= useState<Product | undefined>(undefined);
+    const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined);
     const [loading, setLoading] = useState(false);
-    const [target,setTarget] = useState("");
+    const [target, setTarget] = useState("");
 
 
-    function handleSelectProduct(product: Product){
+    function handleSelectProduct(product: Product) {
         setSelectedProduct(product);
         setEditMode(true);
     }
-    function handleDeleteProduct(id: string){
+    function handleDeleteProduct(id: string) {
         setLoading(true);
         setTarget(id);
         agent.Admin.deleteProduct(id)
-        .then(()=> dispatch(removeProduct(id)))
-        .catch(error => console.log(error))
-        .finally(()=> setLoading(false));
+            .then(() => dispatch(removeProduct(id)))
+            .catch(error => console.log(error))
+            .finally(() => setLoading(false));
     }
-    function cancelEdit(){
-        if(selectedProduct) setSelectedProduct(undefined);
+    function cancelEdit() {
+        if (selectedProduct) setSelectedProduct(undefined);
         setEditMode(false)
     }
-    if (editMode) return <ProductForm product= {selectedProduct} cancelEdit={cancelEdit}/>
+    if (editMode) return <ProductForm product={selectedProduct} cancelEdit={cancelEdit} />
     return (
         <>
             <Box display='flex' justifyContent='space-between'>
                 <Typography sx={{ p: 2 }} variant='h4'>Inventory</Typography>
                 <Button onClick={() => setEditMode(true)} sx={{ m: 2 }} size='large' variant='contained'>Create</Button>
             </Box>
-            <TableContainer component={Paper}>
+            <TableContainer component={Paper} sx={{ overflowX: 'auto' }}>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHead>
                         <TableRow>
@@ -77,7 +77,7 @@ export default function Inventory() {
                                 <TableCell align="center">{product.brand}</TableCell>
                                 <TableCell align="center">{product.stock}</TableCell>
                                 <TableCell align="right">
-                                    <Button onClick={()=>handleSelectProduct(product) } startIcon={<Edit />} />
+                                    <Button onClick={() => handleSelectProduct(product)} startIcon={<Edit />} />
                                     {/* <LoadingButton 
                                     loading={loading && target===product.pId} 
                                     startIcon={<Delete />} color='error' 
@@ -88,12 +88,12 @@ export default function Inventory() {
                     </TableBody>
                 </Table>
             </TableContainer>
-            {metaData && 
-            <Box sx={{pt:2}}>
+            {metaData &&
+                <Box sx={{ pt: 2 }}>
 
-                <AppPagination metaData={metaData} onPageChange={(page: number)=> dispatch(setPageNumber({pageNumber: page}))}/>
-            </Box>
-            
+                    <AppPagination metaData={metaData} onPageChange={(page: number) => dispatch(setPageNumber({ pageNumber: page }))} />
+                </Box>
+
             }
         </>
     )
